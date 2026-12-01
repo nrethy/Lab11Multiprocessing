@@ -167,6 +167,7 @@ void compute_image(imgRawImage* img, double xmin, double xmax, double ymin, doub
     struct color_data *info = malloc(threadcount * sizeof(struct color_data));
     int slice = width/threadcount;
     for(int i=0; i<threadcount; i++){
+        // filling each struct with information for the slice
         info[i].xstart = i * slice;
         if(i == threadcount - 1){
             info[i].xend = width;
@@ -179,11 +180,14 @@ void compute_image(imgRawImage* img, double xmin, double xmax, double ymin, doub
         info[i].ymin = ymin;
         info[i].ymax = ymax;
         info[i].max  = max;
+        // sending thread to color_pixel with the struct for its part
         pthread_create(&threads[i], NULL, color_pixel, &info[i]);
     }
+    // wait for threads
     for(int i=0; i<threadcount; i++){
         pthread_join(threads[i], NULL);
     }
+    // free memory
     free(threads);
     free(info);
 }

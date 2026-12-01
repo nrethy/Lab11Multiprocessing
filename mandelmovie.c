@@ -23,7 +23,7 @@ int main(int argc, char *argv[]){
     double scale = .05;
     char c;
     int threads = 1;
-    // read in the number of threads using getopt
+    // read in the number of threads and processes using getopt
     while((c=getopt(argc,argv,"c:t:"))!=-1){
         switch(c){
             case 'c':
@@ -36,6 +36,7 @@ int main(int argc, char *argv[]){
                 break;
             case 't':
                 threads = atoi(optarg);
+                // 20 threads is the max
                 if((threads < 1) || (threads > 20)){
                     printf("too many or too little threads!");
                     return -1;
@@ -44,9 +45,7 @@ int main(int argc, char *argv[]){
         }
     }
     while(frames > 0){
-        // adding threads to the command
-        printf("the amount of threads is %d\n", threads);
-        // making sure we don't have more threads than frames
+        // making sure we don't have more processes than frames
         if(frames < children){
             children = frames;
         }
