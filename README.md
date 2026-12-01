@@ -10,5 +10,5 @@
 ## Multithreaded Implementation:
   To implement multi threading, compute_image was largely reworked. Compute_image now takes an additional parameter for a number of threads. When running, compute_image creates a pointer which stores our specified number of threads, as well as an additional pointer which stores structs that contain the information needed to calculate the images of the mandelbrot set. A loop is then ran which will fill each struct with the information needed to calculate its section, and then send a thread off to make the section with the struct. The thread is sent off to the color_pixel function, which will run largely the same code as the original compute_image, except it only computes a smaller part of the image, and also takes information from our struct. Compute_image will then wait for the image to be fully generated, and then free our pointers for our threads and structs.
 ## Results
-![Graphed Results](graph2.jpg)
+![Graphed Results](graph2.png)
 ## Discussion of Results
