@@ -12,3 +12,4 @@
 ## Results
 ![Graphed Results](graph2.png)
 ## Discussion of Results
+  Multi processing seemed to have a bigger impact on runtime, as we can see greater decreases in runtime between processes as opposed to threads. For an example, if we look at our first column we see a greater decrease in runtime for each change in the number of processes compared to our first row which shows smaller changes in runtime. An optimal runtime 11.143s of was accomplished with 20 threads and 20 processes, but I would say there is a sweet spot between 10-20 proesses and 5-20 threads which have very close runtimes.
